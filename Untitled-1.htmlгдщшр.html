@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровой детокс: анализ интернет-зависимости подростков</title>
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #fef9c3 0%, #fde68a 50%, #fcd34d 100%);
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 32px 24px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Заголовки */
+        h1 {
+            font-weight: 800;
+            font-size: 3.2rem;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #dc2626, #ea580c, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            margin: 48px 0 24px;
+            padding-bottom: 16px;
+            background: linear-gradient(to right, #dc2626, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 4px solid #fcd34d;
+        }
+
+        h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #92400e;
+        }
+
+        /* Картинки с подростками в телефонах */
+        .phone-addiction-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0 40px;
+        }
+
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -8px rgba(220, 38, 38, 0.2);
+            border: 3px solid white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 20px 32px -8px rgba(234, 88, 12, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Теоретический блок */
+        .theory-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border-radius: 32px;
+            padding: 36px 40px;
+            margin: 32px 0 40px;
+            border: 3px solid #fbbf24;
+            box-shadow: 0 16px 32px -12px rgba(245, 158, 11, 0.25);
+        }
+
+        .theory-text p {
+            margin-bottom: 20px;
+            font-size: 1.08rem;
+            color: #451a03;
+            font-weight: 500;
+        }
+
+        .theory-text ul {
+            margin: 20px 0 12px 28px;
+        }
+
+        .theory-text li {
+            margin-bottom: 12px;
+            color: #78350f;
+            font-weight: 500;
+        }
+
+        .theory-text li strong {
+            color: #dc2626;
+        }
+
+        /* Карточки участников */
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin: 30px 0 40px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff 0%, #fef9c3 100%);
+            border-radius: 32px;
+            padding: 28px 24px 32px;
+            box-shadow: 0 20px 32px -12px rgba(220, 38, 38, 0.15);
+            border: 3px solid white;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            box-shadow: 0 24px 40px -12px rgba(234, 88, 12, 0.25);
+            border-color: #fbbf24;
+            transform: scale(1.02);
+        }
+
+        .card-avatar {
+            width: 100%;
+            height: 130px;
+            margin-bottom: 24px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #fde68a, #fcd34d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .card h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #dc2626, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fcd34d, #fbbf24);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #78350f;
+            margin: 12px 0 20px;
+            border: 2px solid white;
+            width: auto;
+            min-width: 160px;
+        }
+
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #451a03;
+            text-align: left;
+        }
+
+        .progress-bar-bg {
+            background: #fde68a;
+            height: 10px;
+            border-radius: 20px;
+            margin: 10px 0 24px;
+            border: 1px solid #fcd34d;
+        }
+
+        .progress-fill {
+            height: 10px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #dc2626, #ea580c, #f59e0b);
+        }
+
+        .stress-number {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #dc2626;
+        }
+
+        .quote-block {
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 3px dashed #fbbf24;
+            font-style: italic;
+            color: #78350f;
+            font-size: 0.98rem;
+            font-weight: 500;
+            text-align: left;
+        }
+
+        /* Таблица */
+        .table-container {
+            background: white;
+            border-radius: 32px;
+            padding: 8px 8px 8px 8px;
+            border: 3px solid #fcd34d;
+            overflow-x: auto;
+            box-shadow: 0 16px 32px -12px rgba(245, 158, 11, 0.3);
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 1rem;
+        }
+
+        th {
+            text-align: left;
+            padding: 22px 18px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            font-weight: 700;
+            color: #78350f;
+            border-bottom: 3px solid #f59e0b;
+        }
+
+        td {
+            padding: 20px 18px;
+            border-bottom: 2px solid #fde68a;
+            font-weight: 500;
+            color: #451a03;
+        }
+
+        .highlight-cell {
+            background: linear-gradient(135deg, #fef9c3, #fde68a);
+            font-weight: 700;
+            border-radius: 30px;
+            padding: 6px 16px;
+            display: inline-block;
+            color: #92400e;
+        }
+
+        .badge-success {
+            background: linear-gradient(135deg, #86efac, #4ade80);
+            color: #14532d;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        .badge-warning {
+            background: linear-gradient(135deg, #fca5a5, #f87171);
+            color: #7f1d1d;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+
+        /* Блок с советами */
+        .advice-section {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-radius: 32px;
+            padding: 36px 40px;
+            margin: 40px 0;
+            border: 3px solid #34d399;
+            box-shadow: 0 16px 32px -12px rgba(16, 185, 129, 0.25);
+        }
+
+        .advice-text h3 {
+            color: #065f46;
+            margin-top: 0;
+        }
+
+        .advice-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px 32px;
+            margin-top: 28px;
+        }
+
+        .advice-item {
+            background: white;
+            padding: 22px 24px;
+            border-radius: 24px;
+            box-shadow: 0 8px 16px -6px rgba(0,0,0,0.1);
+            border-left: 8px solid #10b981;
+            transition: transform 0.2s;
+        }
+
+        .advice-item:hover {
+            transform: translateX(6px);
+        }
+
+        .advice-item strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #064e3b;
+        }
+
+        .footer {
+            margin-top: 50px;
+            color: #78350f;
+            font-size: 1rem;
+            text-align: right;
+            font-weight: 600;
+            padding: 20px 0;
+            border-top: 3px solid #fcd34d;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #78350f;
+            max-width: 800px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.5);
+            padding: 12px 24px;
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(4px);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Заголовок -->
+    <h1>Анализ цифровой зависимости: 24 часа офлайн</h1>
+    <p class="subtitle">Эксперимент с участием трёх подростков: Арина, Ярослав, Соня. Все участники — 16 лет, учащиеся 9 класса.</p>
+
+    <!-- Галерея с подростками в телефонах (три картинки) -->
+    <div class="phone-addiction-gallery">
+        <div class="gallery-item">
+            <img src="https://images.pexels.com/photos/4144223/pexels-photo-4144223.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Подросток с телефоном">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.pexels.com/photos/4144100/pexels-photo-4144100.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Группа подростков с телефонами">
+        </div>
+        <div class="gallery-item">
+            <img src="https://images.pexels.com/photos/4492114/pexels-photo-4492114.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Подросток лежит с телефоном">
+        </div>
+    </div>
+
+    <!-- Теоретическая часть (без правой иллюстрации) -->
+    <div class="theory-section">
+        <div class="theory-text">
+            <h2 style="margin: 0 0 22px 0; border: none; padding: 0;">Что такое интернет-зависимость у подростков?</h2>
+            <p><strong>Интернет-зависимость</strong> — это навязчивое стремление постоянно находиться в сети, которое приводит к нарушению повседневной жизни, учёбы и социальных контактов. У подростков она проявляется особенно ярко из-за несформированной саморегуляции и высокой значимости социальных сетей.</p>
+            <p><strong>Основные причины возникновения:</strong></p>
+            <ul>
+                <li><strong>Дофаминовая петля:</strong> лайки, уведомления и бесконечная лента формируют привыкание, схожее с игровым.</li>
+                <li><strong>Страх упущенной выгоды (FOMO):</strong> боязнь пропустить важное событие или обсуждение среди сверстников.</li>
+                <li><strong>Уход от реальности:</strong> сеть становится способом избежать стресса, связанного с учёбой или конфликтами.</li>
+                <li><strong>Социальное давление:</strong> необходимость быть постоянно на связи, поддерживать образ в соцсетях.</li>
+            </ul>
+            <p>Исследования показывают, что даже 24 часа без интернета могут вызывать тревожность, раздражительность и навязчивые мысли о телефоне — именно это мы и проверили в эксперименте.</p>
+        </div>
+    </div>
+
+    <!-- Участники: всем 16 лет, 9 класс -->
+    <h2>Участники эксперимента</h2>
+    <div class="participants-grid">
+        <!-- Арина -->
+        <div class="card">
+            <div class="card-avatar">
+                <svg width="150" height="110" viewBox="0 0 120 90" fill="none">
+                    <circle cx="60" cy="36" r="20" fill="#fbcfe8" stroke="#db2777" stroke-width="2.5" />
+                    <circle cx="51" cy="32" r="3" fill="#1e1e2f" />
+                    <circle cx="69" cy="32" r="3" fill="#1e1e2f" />
+                    <path d="M53 46 Q60 52 67 46" stroke="#be185d" stroke-width="2.5" fill="none" />
+                    <rect x="28" y="62" width="64" height="26" rx="13" fill="#fce7f3" stroke="#db2777" stroke-width="2" />
+                    <text x="60" y="80" font-family="Inter" font-weight="700" font-size="16" fill="#9d174d" text-anchor="middle">АРИНА</text>
+                </svg>
+            </div>
+            <h3>Арина</h3>
+            <span class="meta-badge">16 лет · 9 класс</span>
+            <div class="metric-item"><span>Уровень раздражения</span> <span class="stress-number">84%</span></div>
+            <div class="progress-bar-bg"><div class="progress-fill" style="width:84%"></div></div>
+            <div class="metric-item"><span>Попытки проверить телефон</span> <span>49 раз</span></div>
+            <div class="metric-item"><span>Занятия взамен</span> <span>Рисование, дневник</span></div>
+            <div class="quote-block">«Первые часы было невыносимо, потом нашла старый плеер. Самое сложное — вечером без мессенджеров.»</div>
+        </div>
+        <!-- Ярослав -->
+        <div class="card">
+            <div class="card-avatar">
+                <svg width="150" height="110" viewBox="0 0 120 90" fill="none">
+                    <circle cx="60" cy="36" r="20" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5" />
+                    <circle cx="51" cy="32" r="3" fill="#0f172a" />
+                    <circle cx="69" cy="32" r="3" fill="#0f172a" />
+                    <path d="M53 45 Q60 50 67 45" stroke="#1e3a8a" stroke-width="2.5" fill="none" />
+                    <rect x="22" y="62" width="76" height="26" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+                    <text x="60" y="80" font-family="Inter" font-weight="700" font-size="16" fill="#1e3a8a" text-anchor="middle">ЯРОСЛАВ</text>
+                </svg>
+            </div>
+            <h3>Ярослав</h3>
+            <span class="meta-badge">16 лет · 9 класс</span>
+            <div class="metric-item"><span>Уровень раздражения</span> <span class="stress-number">63%</span></div>
+            <div class="progress-bar-bg"><div class="progress-fill" style="width:63%"></div></div>
+            <div class="metric-item"><span>Попытки проверить телефон</span> <span>26 раз</span></div>
+            <div class="metric-item"><span>Занятия взамен</span> <span>Спортзал, гитара</span></div>
+            <div class="quote-block">«Ожидал хуже. Понял, что много времени уходило на короткие видео. К вечеру почти не тянуло.»</div>
+        </div>
+        <!-- Соня -->
+        <div class="card">
+            <div class="card-avatar">
+                <svg width="150" height="110" viewBox="0 0 120 90" fill="none">
+                    <circle cx="60" cy="36" r="20" fill="#d1fae5" stroke="#059669" stroke-width="2.5" />
+                    <circle cx="51" cy="32" r="3" fill="#064e3b" />
+                    <circle cx="69" cy="32" r="3" fill="#064e3b" />
+                    <path d="M53 46 Q60 51 67 46" stroke="#047857" stroke-width="2.5" fill="none" />
+                    <rect x="28" y="62" width="64" height="26" rx="13" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+                    <text x="60" y="80" font-family="Inter" font-weight="700" font-size="16" fill="#065f46" text-anchor="middle">СОНЯ</text>
+                </svg>
+            </div>
+            <h3>Соня</h3>
+            <span class="meta-badge">16 лет · 9 класс</span>
+            <div class="metric-item"><span>Уровень раздражения</span> <span class="stress-number">47%</span></div>
+            <div class="progress-bar-bg"><div class="progress-fill" style="width:47%"></div></div>
+            <div class="metric-item"><span>Попытки проверить телефон</span> <span>14 раз</span></div>
+            <div class="metric-item"><span>Занятия взамен</span> <span>Подготовка к ОГЭ, чтение</span></div>
+            <div class="quote-block">«Мне даже понравилось. Сделала все задания наперёд и рано легла спать.»</div>
+        </div>
+    </div>
+
+    <!-- Таблица с подробными значениями -->
+    <h2>Сводная таблица результатов</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Участник</th>
+                    <th>Возраст / класс</th>
+                    <th>Часов без сети</th>
+                    <th>Пик раздражения</th>
+                    <th>Касаний телефона</th>
+                    <th>Сон (ч)</th>
+                    <th>Срывы</th>
+                    <th>Основное занятие</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Арина</strong></td>
+                    <td>16 лет, 9 кл.</td>
+                    <td>24</td>
+                    <td><span class="highlight-cell">94 (на 6 часу)</span></td>
+                    <td>49</td>
+                    <td>6.8</td>
+                    <td><span class="badge-warning">микросрыв (проверила время)</span></td>
+                    <td>Творчество, музыка</td>
+                </tr>
+                <tr>
+                    <td><strong>Ярослав</strong></td>
+                    <td>16 лет, 9 кл.</td>
+                    <td>24</td>
+                    <td>71 (на 4 часу)</td>
+                    <td>26</td>
+                    <td>8.2</td>
+                    <td><span class="badge-success">нет</span></td>
+                    <td>Спорт, гитара</td>
+                </tr>
+                <tr>
+                    <td><strong>Соня</strong></td>
+                    <td>16 лет, 9 кл.</td>
+                    <td>24</td>
+                    <td>54 (на 2 часу)</td>
+                    <td>14</td>
+                    <td>9.1</td>
+                    <td><span class="badge-success">нет</span></td>
+                    <td>Учёба, прогулки</td>
+                </tr>
+                <tr style="background: #fef3c7; border-top: 3px solid #f59e0b;">
+                    <td><strong>Средние значения</strong></td>
+                    <td>—</td>
+                    <td>24</td>
+                    <td>73</td>
+                    <td>29.7</td>
+                    <td>8.0</td>
+                    <td>1 из 3</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Блок с советами по борьбе с зависимостью (без картинки) -->
+    <div class="advice-section">
+        <div class="advice-text">
+            <h3>Как бороться с интернет-зависимостью у подростков</h3>
+            <p style="margin-bottom: 8px; font-weight: 600; color: #065f46;">Практические стратегии, которые помогают снизить цифровую нагрузку и восстановить контроль над временем:</p>
+            <div class="advice-list">
+                <div class="advice-item">
+                    <strong>Цифровой детокс по расписанию</strong>
+                    <span>Выделите 1-2 часа в день полностью без гаджетов. Например, во время еды или за час до сна.</span>
+                </div>
+                <div class="advice-item">
+                    <strong>Серая шкала экрана</strong>
+                    <span>Переведите телефон в чёрно-белый режим — яркие цвета меньше стимулируют дофаминовую систему.</span>
+                </div>
+                <div class="advice-item">
+                    <strong>Уведомления только от людей</strong>
+                    <span>Отключите оповещения от всех приложений, кроме мессенджеров и звонков.</span>
+                </div>
+                <div class="advice-item">
+                    <strong>Физическая активность</strong>
+                    <span>Спорт и прогулки естественным образом снижают тревожность и замещают скроллинг.</span>
+                </div>
+                <div class="advice-item">
+                    <strong>Правило 20-20-20</strong>
+                    <span>Каждые 20 минут смотрите на 20 секунд вдаль — это снижает зрительное напряжение и прерывает цикл.</span>
+                </div>
+                <div class="advice-item">
+                    <strong>Семейные офлайн-ритуалы</strong>
+                    <span>Настольные игры, совместное приготовление ужина или вечерние прогулки без телефонов.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительный блок с выводами -->
+    <div style="margin: 48px 0 20px; background: linear-gradient(135deg, #fef3c7, #fffbeb); padding: 32px 36px; border-radius: 32px; border: 3px solid #fcd34d;">
+        <h3 style="margin-top: 0; color: #92400e;">Выводы эксперимента</h3>
+        <p style="font-size: 1.1rem; font-weight: 500; color: #451a03;">Даже одни сутки без интернета показали, насколько сильно цифровая среда влияет на эмоциональное состояние подростков. Наиболее выраженная «ломка» наблюдалась у Арины (пик 94 балла), в то время как Соня продемонстрировала высокую стрессоустойчивость. Интересно, что все участники отметили улучшение качества сна и возросшую продуктивность во второй половине дня. Эксперимент подтверждает необходимость осознанного подхода к использованию гаджетов и регулярных цифровых пауз.</p>
+    </div>
+
+    <div class="footer">
+        Лаборатория когнитивных исследований · данные эксперимента, 2026
+    </div>
+</div>
+</body>
+</html>
